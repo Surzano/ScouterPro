@@ -1,0 +1,30 @@
+# Film Room
+
+Film study and scouting for basketball coaches. Open the opponent's game film from Hudl, tag each possession with a few big buttons, and build the scouting report. Everything stays on your computer.
+
+See [SPEC.md](SPEC.md) for the full plan.
+
+## Run it
+
+```sh
+npm install
+npm run dev          # open http://localhost:5173
+```
+
+## Other commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | Unit tests |
+| `npm run check` | Type check |
+| `npm run build` | Website in `dist/` (for GitHub Pages) |
+| `npm run build:single` | One file, `dist-single/film-room.html`, that opens by double-click |
+| `npm run sample:film` | Makes short sample clips in `sample/film/` (needs Google Chrome) |
+
+## Status
+
+- [x] M1: Home screen, film player, playlists, ZIP and folder support
+- [ ] M2: Tagging and autosave
+- [ ] M3: Stats and "Watch for" checklist
+- [ ] M4: Their tendencies, cut-ups, trends
+- [ ] M5: Scouting report in the app, help screen, single-file build, deploy

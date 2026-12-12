@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-single/
+.DS_Store
+*.local
+sample/film/
+sample/*.zip
+test-results/
+playwright-report/
