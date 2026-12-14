@@ -7,12 +7,14 @@
  */
 
 :root {
-  --navy: #101826;
-  --navy-2: #1e293b;
-  --orange: #c2410c;
-  --orange-dark: #9a3412;
-  --orange-tint: #fff7ed;
-  --bg: #eef1f5;
+  /* Greencastle-Antrim Blue Devils: navy, royal blue and white */
+  --navy: #0b1f3f;
+  --navy-2: #17305c;
+  --accent: #1e4bb8;
+  --accent-dark: #163a8f;
+  --accent-tint: #eaf0fb;
+  --accent-light: #9db8f0;
+  --bg: #eef2f8;
   --panel: #ffffff;
   --text: #111827;
   --muted: #4b5563;
@@ -22,7 +24,8 @@
   --ok-bg: #dcfce7;
   --warn: #92400e;
   --warn-bg: #fef3c7;
-  --focus: #2563eb;
+  --focus: #0b1f3f;
+  --link: #1e4bb8;
 
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: 'Barlow Semi Condensed', 'Inter', system-ui, sans-serif;
@@ -106,15 +109,21 @@ p {
   outline-offset: 2px;
 }
 
+/* On the dark top bar and cut-up bar the focus ring is white. */
+.top-bar :focus-visible,
+.cutup-bar :focus-visible {
+  outline-color: #fff;
+}
+
 .btn-primary {
   color: #fff;
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--orange-dark);
-  border-color: var(--orange-dark);
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
 }
 
 .btn[aria-pressed='true'],
@@ -185,18 +194,40 @@ kbd {
 
 .brand {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 0.5em;
-  font: 700 1.4rem var(--display);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  gap: 0.55em;
 }
 
 .brand-mark {
-  width: 0.8em;
-  height: 0.8em;
-  background: var(--orange);
-  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  font: 700 1rem/1 var(--display);
+  letter-spacing: 0.02em;
+  color: var(--navy);
+  background: #fff;
+  border: 3px solid var(--accent);
+  border-radius: 8px;
+}
+
+.brand-text {
+  display: grid;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font: 700 1.3rem var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.brand-sub {
+  font: 600 0.72rem var(--font);
+  letter-spacing: 0.12em;
+  color: var(--accent-light);
+  text-transform: uppercase;
 }
 
 .top-bar-right {
@@ -229,6 +260,16 @@ kbd {
 
 .home-title {
   font: 700 2rem var(--display);
+}
+
+.home-heading {
+  display: grid;
+  gap: 0.1em;
+}
+
+.home-program {
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .who {
@@ -327,8 +368,8 @@ kbd {
 }
 
 .drop-target.is-dragging {
-  background: var(--orange-tint);
-  border-color: var(--orange);
+  background: var(--accent-tint);
+  border-color: var(--accent);
   border-style: dashed;
 }
 
@@ -539,7 +580,7 @@ kbd {
 .timeline-fill {
   width: 0;
   height: 100%;
-  background: var(--orange);
+  background: var(--accent);
 }
 
 .timeline-knob {
@@ -548,7 +589,7 @@ kbd {
   left: 0;
   width: 22px;
   height: 22px;
-  background: var(--orange);
+  background: var(--accent);
   border: 3px solid #fff;
   border-radius: 50%;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
@@ -657,7 +698,7 @@ kbd {
 }
 
 .btn-link {
-  color: var(--focus);
+  color: var(--link);
   background: transparent;
   border-color: transparent;
 }
@@ -772,7 +813,7 @@ kbd {
 .tag-status.is-editing {
   padding: 0.1em 0.5em;
   color: #fff;
-  background: var(--focus);
+  background: var(--accent);
   border-radius: 999px;
 }
 
@@ -854,8 +895,8 @@ kbd {
 }
 
 .btn-option.is-default {
-  border-color: var(--orange);
-  box-shadow: inset 0 0 0 1px var(--orange);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .btn-more {
@@ -1018,14 +1059,14 @@ kbd {
   border-radius: var(--radius);
 }
 
-.check-item.kind-player { border-left-color: var(--orange); }
+.check-item.kind-player { border-left-color: var(--accent); }
 .check-item.kind-team { border-left-color: var(--navy); }
 .check-item.kind-trend { border-left-color: #7c3aed; }
 .check-item.kind-always { border-left-color: var(--line-strong); }
 
 .check-item.is-hot {
-  background: var(--orange-tint);
-  border-color: var(--orange);
+  background: var(--accent-tint);
+  border-color: var(--accent);
 }
 
 .check-item.is-confirmed {
@@ -1049,7 +1090,7 @@ kbd {
 
 .badge-hot {
   color: #fff;
-  background: var(--orange);
+  background: var(--accent);
 }
 
 .check-why {
@@ -1113,7 +1154,7 @@ kbd {
 
 .timeline-mark.is-active {
   width: 10px;
-  background: var(--focus);
+  background: var(--accent-light);
 }
 
 .player-banner:empty {
@@ -1141,7 +1182,7 @@ kbd {
 
 .cutup-count {
   font-weight: 700;
-  color: #fdba74;
+  color: var(--accent-light);
 }
 
 .cutup-info {
@@ -1253,7 +1294,7 @@ kbd {
 }
 
 .dialog-body.is-dragging {
-  background: var(--orange-tint);
+  background: var(--accent-tint);
 }
 
 .step-actions-row {
@@ -1305,7 +1346,7 @@ kbd {
 
 .column-fix summary {
   font-weight: 600;
-  color: var(--focus);
+  color: var(--link);
   cursor: pointer;
 }
 
@@ -1394,13 +1435,13 @@ kbd {
   color: var(--text);
   text-align: left;
   background: var(--panel);
-  border: 2px solid var(--orange);
+  border: 2px solid var(--accent);
   border-radius: var(--radius);
   cursor: pointer;
 }
 
 .recent-card:hover {
-  background: var(--orange-tint);
+  background: var(--accent-tint);
 }
 
 .recent-card span {
@@ -1409,7 +1450,7 @@ kbd {
 
 .recent-card .recent-go {
   font-weight: 700;
-  color: var(--orange);
+  color: var(--accent);
 }
 
 .step-more {
@@ -1629,7 +1670,7 @@ kbd {
 
 .report-section h3 {
   font: 700 1.15rem var(--display);
-  color: var(--orange);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }

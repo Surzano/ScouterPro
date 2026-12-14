@@ -102,12 +102,12 @@ export function parseSessionFile(text: string): Session {
   try {
     data = JSON.parse(text);
   } catch {
-    throw new SessionFileError("This isn't a Film Room session file.");
+    throw new SessionFileError("This isn't a session file from this app.");
   }
   const wrapped = data as { app?: string; session?: Partial<Session> };
   const raw = wrapped.app === 'film-room' ? wrapped.session : (data as Partial<Session>);
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.tags)) {
-    throw new SessionFileError("This isn't a Film Room session file.");
+    throw new SessionFileError("This isn't a session file from this app.");
   }
   return normalizeSession(raw);
 }

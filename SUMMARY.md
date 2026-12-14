@@ -1,4 +1,4 @@
-# Film Room: project summary
+# Blue Devils Film Room: project summary
 
 What this tool is, how a coach uses it, and how the code is organized. Read this first; [SPEC.md](SPEC.md) is the original build plan.
 
@@ -10,7 +10,7 @@ _Last updated: December 13, 2026. All five milestones (M1–M5) are built._
 
 ## 1. What it is
 
-Film Room is a film-study and scouting tool for high school basketball coaches. A coach opens the opponent's game film (downloaded from Hudl), taps a few big buttons for each possession, and the app builds:
+Blue Devils Film Room is a film-study and scouting tool for the Greencastle-Antrim Blue Devils basketball staff. A coach opens the opponent's game film (downloaded from Hudl), taps a few big buttons for each possession, and the app builds:
 
 - a **"Watch for" checklist** from the opponent's stats, with live counts from the tags;
 - a **"Their tendencies"** screen of "when this happens, they do that" findings, each with how much evidence backs it;
@@ -80,13 +80,14 @@ For offline use, `dist-single/film-room.html` is the whole app in one file: doub
 - **Storage:** IndexedDB via `idb-keyval`.
 - **Video:** the native `<video>` element with `URL.createObjectURL`. ZIPs are read in the browser without unzipping: stored entries via `Blob.slice`, compressed ones via `DecompressionStream`. ZIP64 is supported for files over 4 GB.
 - **Fonts:** Inter and Barlow Semi Condensed, bundled so the single-file build works offline.
-- **Colors:** navy `#101826` top bar and orange `#C2410C` main actions, per the spec.
+- **Branding:** Greencastle-Antrim Blue Devils. Names are in `src/brand.ts`; colors are the tokens at the top of `src/styles.css` (navy `#0b1f3f` top bar, royal blue `#1e4bb8` main actions, white). The "GA" square is an original monogram, not the school's official logo.
 
 ## 5. Code map
 
 ```
 src/
   main.ts                    App start: creates the stores, switches screens
+  brand.ts                   School/team names (Greencastle-Antrim Blue Devils) used in the header and report
   styles.css                 All styles. Fluid sizing tokens (--fs, --btn-h, --gap) at the top; print styles at the end
 
   model/                     Plain data and rules, no DOM

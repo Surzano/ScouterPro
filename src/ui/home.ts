@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { filesFromDrop } from '../film/drop';
 import { describeFilm, filmRefs, matchFilm } from '../film/match';
 import { FILM_ACCEPT, loadFilm } from '../film/sources';
@@ -266,7 +267,10 @@ export function createHomeScreen({ app, session }: AppContext): Screen {
   const el = h('div', { class: 'home-screen' },
     topBar(),
     h('main', { class: 'home-main' },
-      h('h1', { class: 'home-title' }, 'Scout a game'),
+      h('div', { class: 'home-heading' },
+        h('h1', { class: 'home-title' }, 'Scout a game'),
+        h('p', { class: 'home-program' }, `${BRAND.program} · ${BRAND.town}`),
+      ),
       recentBox,
       who,
       h('div', { class: 'steps' }, statsStep, filmStep, watchStep),

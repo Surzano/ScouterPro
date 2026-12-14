@@ -5,6 +5,7 @@
  */
 
 import { playerKey, statsView, type PlayerNumbers } from '../data/stats';
+import { BRAND } from '../brand';
 import { gameLabel } from '../model/session';
 import type { Session } from '../model/types';
 import { buildChecklist, rotationPlayers, type ChecklistItem } from './checklist';
@@ -156,7 +157,7 @@ export function buildReport(session: Session): Report {
   const title = `Scouting report: ${session.opponent.trim() || 'Opponent'}`;
   return {
     title,
-    subtitle: [gameLabel(session) !== 'Game' ? `Film: ${gameLabel(session)}` : '', `Prepared ${new Date().toLocaleDateString()}`].filter(Boolean).join(' · '),
+    subtitle: [BRAND.program, gameLabel(session) !== 'Game' ? `Film: ${gameLabel(session)}` : '', `Prepared ${new Date().toLocaleDateString()}`].filter(Boolean).join(' · '),
     pages: [
       {
         title: 'Overview',

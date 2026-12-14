@@ -1,4 +1,6 @@
-# Film Room
+# Blue Devils Film Room
+
+For the Greencastle-Antrim Blue Devils (Greencastle, PA) basketball staff.
 
 Film study and scouting for basketball coaches. Open the opponent's game film from Hudl, tag each possession with a few big buttons, and build the scouting report. Everything stays on your computer.
 

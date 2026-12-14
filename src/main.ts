@@ -5,6 +5,7 @@ import '@fontsource/barlow-semi-condensed/latin-600.css';
 import '@fontsource/barlow-semi-condensed/latin-700.css';
 import './styles.css';
 
+import { BRAND } from './brand';
 import { createAppStore, type AppContext, type Screen as ScreenName } from './state/app';
 import { SessionController } from './state/session-controller';
 import { listSessions } from './state/storage';
@@ -14,6 +15,8 @@ import { createHomeScreen } from './ui/home';
 import { createReportScreen } from './ui/report';
 import type { Screen } from './ui/screen';
 import { createTendenciesScreen } from './ui/tendencies';
+
+document.title = BRAND.appName;
 
 const root = document.getElementById('app');
 if (!root) throw new Error('Missing #app');

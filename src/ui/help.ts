@@ -9,7 +9,7 @@ const STEPS: [string, string][] = [
   ['Find the download option', 'Look for Download, usually under the ⋯ (more) menu on the game or in the video player. Hudl moves this around, so ask your admin if you can’t find it.'],
   ['Pick what to download', 'Either the whole game as one video (MP4), or the clips. Clips come as one ZIP file. Both work here.'],
   ['Wait for the email or the download', 'Hudl may email you a link when the file is ready. Save it to your Downloads folder.'],
-  ['Open it in Film Room', 'On the Home screen, step 2: “Open a video or ZIP file”. You don’t need to unzip anything.'],
+  ['Open it here', 'On the Home screen, step 2: “Open a video or ZIP file”. You don’t need to unzip anything.'],
 ];
 
 export function createHelpScreen({ app }: AppContext): Screen {
