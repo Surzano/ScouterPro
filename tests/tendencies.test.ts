@@ -105,3 +105,15 @@ describe('scouting report', () => {
     expect(report.pages[0]!.sections[0]!.lines[0]).toMatch(/Tag more possessions/);
   });
 });
+
+describe('thin evidence', () => {
+  it('a 4-possession out-of-bounds play and a 3-possession defender never become keys', () => {
+    const tags = [
+      ...times(4, { situation: 'BLOB', defense: '', play: 'Box', player: '3', result: 'Make 3', pts: 3 }),
+      ...times(3, { side: 'D', situation: 'Half Court', defense: 'Man', result: 'Make 2', pts: 2, defender: '23' }),
+    ];
+    const texts = gamePlanKeys(tags, roster, [], {}).map((k) => k.text);
+    expect(texts.some((t) => t.startsWith('Know their baseline'))).toBe(false);
+    expect(texts.some((t) => t.startsWith('Attack'))).toBe(false);
+  });
+});

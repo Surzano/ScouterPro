@@ -23,11 +23,10 @@ export function createTagList(session: SessionController, options: TagListOption
     return h(
       'li',
       { class: tag.id === options.editingId() ? 'tag-row is-editing' : 'tag-row' },
-      h('div', { class: 'tag-text' },
+      h('div', { class: 'tag-text', attrs: { title: `#${tag.num} · ${formatTime(tag.t)} · ${describeTag(tag, s.roster)}${tag.note ? ` · “${tag.note}”` : ''}` } },
         h('strong', {}, `#${tag.num}`),
         h('span', { class: 'tag-time' }, formatTime(tag.t)),
-        h('span', {}, describeTag(tag, s.roster)),
-        tag.note ? h('span', { class: 'tag-note' }, `“${tag.note}”`) : null,
+        h('span', { class: 'tag-desc' }, describeTag(tag, s.roster), tag.note ? h('span', { class: 'tag-note' }, ` “${tag.note}”`) : null),
       ),
       h('div', { class: 'tag-actions' },
         h('button', { class: 'btn btn-tiny', text: 'Jump', attrs: { type: 'button', 'aria-label': `Jump to possession ${tag.num}` }, on: { click: () => options.onJump(tag) } }),
@@ -38,6 +37,7 @@ export function createTagList(session: SessionController, options: TagListOption
 
   function render(): void {
     const tags = session.session.tags;
+    el.classList.toggle('is-all', showAll);
     const newestFirst = [...tags].sort((a, b) => b.num - a.num);
     const visible = showAll ? newestFirst : newestFirst.slice(0, RECENT);
     const label = session.nextUndoLabel();
@@ -53,14 +53,14 @@ export function createTagList(session: SessionController, options: TagListOption
     setChildren(
       el,
       h('div', { class: 'panel-head' },
-        h('h2', { class: 'panel-title' }, showAll ? `All tags (${tags.length})` : 'Last 5 tags'),
+        h('h2', { class: 'panel-title' }, showAll ? `All tags (${tags.length})` : 'Recent tags'),
         undo,
       ),
       visible.length
         ? h('ol', { class: 'tag-rows' }, ...visible.map(row))
         : h('p', { class: 'panel-placeholder' }, 'No possessions tagged yet. Tap "They have the ball" to start.'),
-      tags.length > RECENT
-        ? h('button', { class: 'btn btn-small btn-link', text: showAll ? 'Show last 5 only' : `Show all ${tags.length}`, attrs: { type: 'button' }, on: { click: () => { showAll = !showAll; render(); } } })
+      tags.length > 3
+        ? h('button', { class: 'btn btn-small btn-link', text: showAll ? 'Show recent only' : `Show all ${tags.length}`, attrs: { type: 'button' }, on: { click: () => { showAll = !showAll; render(); } } })
         : null,
     );
   }

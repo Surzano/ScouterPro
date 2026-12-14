@@ -19,8 +19,10 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   if (props.class) el.className = props.class;
   if (props.text !== undefined) el.textContent = props.text;
   for (const [name, value] of Object.entries(props.attrs ?? {})) {
-    if (value === undefined || value === false) continue;
-    el.setAttribute(name, value === true ? '' : String(value));
+    if (value === undefined) continue;
+    // ARIA states need the words "true"/"false"; other booleans are present-or-absent.
+    if (name.startsWith('aria-')) el.setAttribute(name, String(value));
+    else if (value !== false) el.setAttribute(name, value === true ? '' : String(value));
   }
   for (const [type, handler] of Object.entries(props.on ?? {})) {
     el.addEventListener(type, handler as EventListener);

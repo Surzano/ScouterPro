@@ -61,6 +61,7 @@ body {
 
 h1,
 h2,
+h3,
 p {
   margin: 0;
 }
@@ -373,13 +374,14 @@ kbd {
 /* ---------- film screen ---------- */
 
 .film-screen {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   height: 100dvh;
   min-height: 560px;
 }
 
 .film-main {
+  flex: 1 1 0;
   display: grid;
   grid-template-columns: minmax(0, 65fr) minmax(300px, 35fr);
   gap: var(--gap);
@@ -585,10 +587,33 @@ kbd {
   gap: var(--gap);
 }
 
+/* Short laptop screens: tighten the side panel so the checklist keeps room. */
+@media (max-height: 800px) {
+  .tag-row:nth-child(n + 4) {
+    display: none;
+  }
+
+  .taglist.is-all .tag-row:nth-child(n + 4) {
+    display: flex;
+  }
+
+  .question {
+    font-size: 1.15rem;
+  }
+
+  .tagger {
+    gap: 0.35em;
+  }
+}
+
 /* Very short windows: keep things usable by letting the page scroll. */
 @media (max-height: 620px) {
   .film-screen {
     height: auto;
+  }
+
+  .film-main {
+    flex: none;
   }
 
   .player-stage {
@@ -600,6 +625,10 @@ kbd {
 @media (max-width: 900px) {
   .film-screen {
     height: auto;
+  }
+
+  .film-main {
+    flex: none;
   }
 
   .film-main {
@@ -682,18 +711,37 @@ kbd {
   padding: calc(var(--gap) * 0.9) calc(var(--pad) * 0.8);
 }
 
+.side-panel > .tagger {
+  flex: 0 1 auto;
+  max-height: 66%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 .side-scroll {
   flex: 1 1 0;
-  min-height: 80px;
+  min-height: 110px;
+  overflow-x: hidden;
   overflow-y: auto;
   border-top: 2px solid var(--bg);
   border-bottom: 2px solid var(--bg);
 }
 
 .taglist {
-  flex: none;
-  max-height: 34%;
+  flex: 0 1 auto;
+  max-height: 30%;
+  overflow-x: hidden;
   overflow-y: auto;
+}
+
+/* Keep Undo in view while the list scrolls. */
+.taglist .panel-head {
+  position: sticky;
+  top: calc(var(--gap) * -0.9);
+  z-index: 1;
+  margin: calc(var(--gap) * -0.9) calc(var(--pad) * -0.8) 0.3em;
+  padding: calc(var(--gap) * 0.9) calc(var(--pad) * 0.8) 0.3em;
+  background: var(--panel);
 }
 
 .panel-head {
@@ -788,7 +836,15 @@ kbd {
 }
 
 .options-3 .btn-option {
-  font-size: 0.9rem;
+  min-height: calc(var(--btn-h) * 0.9);
+  padding: 0 0.45em;
+  font-size: 0.88rem;
+}
+
+.options-3 .btn-option span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .btn-option kbd {
@@ -876,6 +932,7 @@ kbd {
 
 .tag-rows {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.3em;
   margin: 0;
   padding: 0;
@@ -902,9 +959,16 @@ kbd {
 
 .tag-text {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.15em 0.5em;
+  flex: 1 1 auto;
+  gap: 0.5em;
   min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tag-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tag-time {
@@ -1101,16 +1165,13 @@ kbd {
   background: var(--warn-bg);
 }
 
-.film-screen {
-  grid-template-rows: auto auto minmax(0, 1fr);
-}
 
 /* ---------- toast & dialog ---------- */
 
 .toast-host {
   position: fixed;
-  right: var(--pad);
-  bottom: var(--pad);
+  top: calc(clamp(52px, 7.5vh, 68px) + var(--gap) * 2);
+  left: calc(var(--pad) + var(--gap));
   z-index: 50;
   display: grid;
   gap: 0.5em;
@@ -1646,10 +1707,6 @@ kbd {
 @media (max-width: 1100px) {
   .tend-main {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .options-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

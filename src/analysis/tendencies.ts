@@ -6,7 +6,7 @@
 import { RESULT, SITUATION } from '../model/tag-flow';
 import type { ChecklistEntry, RosterPlayer, Tag } from '../model/types';
 import { ALWAYS_ITEMS, matchingTags, type ChecklistItem } from './checklist';
-import { confidenceFor, RULES, type Confidence } from './rules.config';
+import { confidenceFor, type Confidence } from './rules.config';
 
 export interface TendencyCard {
   id: string;
@@ -299,7 +299,7 @@ export function gamePlanKeys(
   for (const [sit, label] of [[SITUATION.blob, 'baseline'], [SITUATION.slob, 'sideline']] as const) {
     const oob = o.filter((t) => t.situation === sit);
     const [play] = countBy(oob, (t) => t.play);
-    if (play && oob.length >= RULES.confidence.some / 2 && play[1] / oob.length >= 0.4) {
+    if (play && enough(oob.length) && play[1] / oob.length >= 0.4) {
       const [finisher] = countBy(oob.filter((t) => t.play === play[0]), (t) => t.player);
       keys.push({
         id: `key:${label}`, score: 50 + oob.length,
@@ -324,8 +324,9 @@ export function gamePlanKeys(
 
   // Who to attack.
   const beaten = countBy(d.filter((t) => t.defender && t.pts > 0), (t) => t.defender);
-  if (beaten[0] && beaten[0][1] >= 3) {
-    const theirs = d.filter((t) => t.defender === beaten[0]![0]);
+  const attackTags = beaten[0] ? d.filter((t) => t.defender === beaten[0]![0]) : [];
+  if (beaten[0] && enough(attackTags.length)) {
+    const theirs = attackTags;
     keys.push({
       id: 'key:attack', score: 55,
       text: `Attack ${jerseyName(roster, beaten[0][0])}`,

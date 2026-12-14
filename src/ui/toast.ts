@@ -6,7 +6,8 @@ let host: HTMLElement | undefined;
 export function toast(text: string, kind: 'ok' | 'info' | 'warn' = 'ok', ms = 1800): void {
   host ??= document.body.appendChild(h('div', { class: 'toast-host', attrs: { 'aria-live': 'polite', role: 'status' } }));
   const el = h('div', { class: `toast toast-${kind}` }, kind === 'ok' ? icon(ICONS.check) : null, h('span', {}, text));
-  host.append(el);
+  // One at a time: a new message replaces the last.
+  host.replaceChildren(el);
   setTimeout(() => {
     el.classList.add('is-leaving');
     setTimeout(() => el.remove(), 250);

@@ -16,6 +16,7 @@ npm run dev          # open http://localhost:5173
 | Command | What it does |
 |---|---|
 | `npm test` | Unit tests |
+| `npx playwright test` | Browser smoke test (Chrome + Safari engine) |
 | `npm run check` | Type check |
 | `npm run build` | Website in `dist/` (for GitHub Pages) |
 | `npm run build:single` | One file, `dist-single/film-room.html`, that opens by double-click |
@@ -24,7 +25,9 @@ npm run dev          # open http://localhost:5173
 ## Status
 
 - [x] M1: Home screen, film player, playlists, ZIP and folder support
-- [ ] M2: Tagging and autosave
-- [ ] M3: Stats and "Watch for" checklist
-- [ ] M4: Their tendencies, cut-ups, trends
-- [ ] M5: Scouting report in the app, help screen, single-file build, deploy
+- [x] M2: Tagging and autosave
+- [x] M3: Stats and "Watch for" checklist
+- [x] M4: Their tendencies, cut-ups, trends
+- [x] M5: Scouting report in the app, help screen, single-file build
+
+See [SUMMARY.md](SUMMARY.md) for how the tool and the code work.

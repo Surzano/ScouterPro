@@ -7,3 +7,4 @@ sample/film/
 sample/*.zip
 test-results/
 playwright-report/
+test-results/
