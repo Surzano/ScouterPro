@@ -4,6 +4,8 @@ What this tool is, how a coach uses it, and how the code is organized. Read this
 
 _Last updated: December 13, 2026. All five milestones (M1–M5) are built._
 
+**Live app:** https://scouter-pro.vercel.app · **Code:** https://github.com/Surzano/ScouterPro
+
 ---
 
 ## 1. What it is
@@ -62,12 +64,14 @@ npm run dev            # http://localhost:5173
 npm test               # unit tests (Vitest)
 npm run check          # TypeScript type check
 npx playwright test    # browser smoke test in Chrome + WebKit (Safari engine)
-npm run build          # static site in dist/ (GitHub Pages)
+npm run build          # static site in dist/ (what Vercel deploys)
 npm run build:single   # dist-single/film-room.html: one file, double-click, works offline
 npm run sample:film    # makes sample clips in sample/film/ (needs Google Chrome)
 ```
 
-To share with staff, send `dist-single/film-room.html`. They double-click it and it opens in Chrome or Safari. Nothing needs to be installed.
+**Hosting:** Vercel is connected to the GitHub repo, so every push to `main` updates https://scouter-pro.vercel.app automatically. Coaches just bookmark the link. The site is only the app: each coach's film, tags and stats stay in their own browser. To share a game, use **Save session file** and send the file.
+
+For offline use, `dist-single/film-room.html` is the whole app in one file: double-click it and it opens in Chrome or Safari.
 
 ## 4. Tech
 
@@ -193,5 +197,5 @@ A "Fix the columns" panel lets the coach correct a column that was matched wrong
 - **Older formats:** `.xls` and Apple Numbers files aren't read directly. The app tells the coach to save as CSV.
 - **Hudl help page:** the steps describe Hudl in general terms, because Hudl changes its menus. Check them against your account.
 - **Shot zone (tap on the court)** is planned for v2. The `SHOT ZONE` column is in the CSV but left empty.
-- **Hosting on GitHub Pages:** this needs a public repo, or a paid GitHub plan for a private one. See `.github/workflows/ci.yml`. Until then, share `film-room.html`.
+- **Hosting:** Vercel is used. GitHub Pages deploy is also wired in `.github/workflows/ci.yml` but stays off unless the repo variable `PAGES_ENABLED` is set to `true`; leave it off so coaches have one link.
 - **Later ideas from the spec:** typing a box score into the app, scout-team cards, merging several coaches' session files, and an iPad layout.

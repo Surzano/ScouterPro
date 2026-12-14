@@ -2,6 +2,8 @@
 
 Film study and scouting for basketball coaches. Open the opponent's game film from Hudl, tag each possession with a few big buttons, and build the scouting report. Everything stays on your computer.
 
+**Use it:** https://scouter-pro.vercel.app (works in Chrome or Safari; film and tags stay on your computer).
+
 See [SPEC.md](SPEC.md) for the full plan.
 
 ## Run it
@@ -18,7 +20,7 @@ npm run dev          # open http://localhost:5173
 | `npm test` | Unit tests |
 | `npx playwright test` | Browser smoke test (Chrome + Safari engine) |
 | `npm run check` | Type check |
-| `npm run build` | Website in `dist/` (for GitHub Pages) |
+| `npm run build` | Website in `dist/` (deployed to Vercel on every push to `main`) |
 | `npm run build:single` | One file, `dist-single/film-room.html`, that opens by double-click |
 | `npm run sample:film` | Makes short sample clips in `sample/film/` (needs Google Chrome) |
 
