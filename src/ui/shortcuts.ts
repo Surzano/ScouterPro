@@ -32,6 +32,8 @@ export function keyName(event: KeyboardEvent): string | undefined {
 export function bindShortcuts(map: ShortcutMap, target: Window | HTMLElement = window): () => void {
   const onKeyDown = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || isTypingTarget(event.target)) return;
+    // A window (dialog) is open on top: its own buttons handle the keys.
+    if (document.querySelector('dialog[open]')) return;
     const name = keyName(event);
     const handler = name === undefined ? undefined : map[name];
     if (!handler) return;

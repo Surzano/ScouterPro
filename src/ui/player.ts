@@ -13,8 +13,19 @@ export interface PlayerPosition {
   time: number;
 }
 
+/** A tagged possession drawn on the timeline. */
+export interface TimelineMark {
+  film: string;
+  t: number;
+  label: string;
+  /** Highlighted marks (e.g. the possession being edited). */
+  active?: boolean;
+}
+
 export interface Player {
   el: HTMLElement;
+  /** Area above the controls where the film screen can put the cut-up bar. */
+  banner: HTMLElement;
   toggle(): void;
   play(): void;
   pause(): void;
@@ -25,7 +36,16 @@ export interface Player {
   nextClip(): void;
   prevClip(): void;
   goToClip(index: number, options?: { time?: number; autoplay?: boolean }): Promise<void>;
+  /** Seconds into the current clip. */
+  seek(time: number): void;
   position(): PlayerPosition;
+  setMarks(marks: readonly TimelineMark[]): void;
+  /** Cut-ups turn this off so a clip ending doesn't jump to the next clip. */
+  setAutoAdvance(on: boolean): void;
+  /** Called many times a second while playing, and after seeks. Returns unsubscribe. */
+  onTime(listener: (position: PlayerPosition) => void): () => void;
+  /** Called when the coach (or auto-advance) moves to a different clip. */
+  onClip(listener: (position: PlayerPosition) => void): () => void;
   destroy(): void;
 }
 
@@ -45,6 +65,11 @@ export function createPlayer(clips: readonly Clip[]): Player {
   let frame = 0;
   /** Play as soon as the clip that's loading is ready (cleared by Pause). */
   let playWhenReady = false;
+  let marks: readonly TimelineMark[] = [];
+  let autoAdvance = true;
+  const timeListeners = new Set<(p: PlayerPosition) => void>();
+  const clipListeners = new Set<(p: PlayerPosition) => void>();
+  const position = (): PlayerPosition => ({ clip: clips[index], index, time: video.currentTime });
 
   // ---------- elements ----------
   const video = h('video', {
@@ -96,6 +121,7 @@ export function createPlayer(clips: readonly Clip[]): Player {
   const timeText = h('span', { class: 'time-text' }, '0:00 / 0:00');
   const fill = h('div', { class: 'timeline-fill' });
   const knob = h('div', { class: 'timeline-knob' });
+  const marksLayer = h('div', { class: 'timeline-marks' });
   const track = h(
     'div',
     {
@@ -103,6 +129,7 @@ export function createPlayer(clips: readonly Clip[]): Player {
       attrs: { role: 'slider', tabindex: 0, 'aria-label': 'Position in clip', 'aria-valuemin': 0 },
     },
     h('div', { class: 'timeline-rail' }, fill),
+    marksLayer,
     knob,
   );
 
@@ -133,7 +160,8 @@ export function createPlayer(clips: readonly Clip[]): Player {
     h('div', { class: 'rate' }, speedGroup, slowBtn),
   );
   const timeline = h('div', { class: 'player-timeline' }, timeText, track);
-  const el = h('section', { class: 'player', attrs: { 'aria-label': 'Film' } }, stage, controls, timeline, clipBar);
+  const banner = h('div', { class: 'player-banner' });
+  const el = h('section', { class: 'player', attrs: { 'aria-label': 'Film' } }, stage, banner, controls, timeline, clipBar);
 
   // ---------- rendering ----------
   function renderPlayState(): void {
@@ -157,6 +185,28 @@ export function createPlayer(clips: readonly Clip[]): Player {
     track.setAttribute('aria-valuemax', String(Math.round(duration)));
     track.setAttribute('aria-valuenow', String(Math.round(current)));
     track.setAttribute('aria-valuetext', `${formatTime(current)} of ${formatTime(duration)}`);
+    for (const listener of timeListeners) listener(position());
+  }
+
+  function renderMarks(): void {
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    const path = clips[index]?.path;
+    marksLayer.replaceChildren();
+    if (!duration || !path) return;
+    for (const mark of marks) {
+      if (mark.film !== path) continue;
+      const pct = clamp((mark.t / duration) * 100, 0, 100);
+      const dot = h('button', {
+        class: mark.active ? 'timeline-mark is-active' : 'timeline-mark',
+        attrs: { type: 'button', tabindex: -1, title: mark.label, 'aria-label': `Jump to ${mark.label}` },
+        on: {
+          pointerdown: (e) => e.stopPropagation(),
+          click: (e) => { e.stopPropagation(); seek(mark.t); },
+        },
+      });
+      dot.style.left = `${pct}%`;
+      marksLayer.append(dot);
+    }
   }
 
   function renderClip(): void {
@@ -218,6 +268,12 @@ export function createPlayer(clips: readonly Clip[]): Player {
     else play();
   }
 
+  function seek(time: number): void {
+    if (!Number.isFinite(video.duration)) return;
+    video.currentTime = clamp(time, 0, video.duration);
+    renderTime();
+  }
+
   function skip(seconds: number): void {
     if (!Number.isFinite(video.duration)) return;
     video.currentTime = clamp(video.currentTime + seconds, 0, video.duration);
@@ -247,8 +303,11 @@ export function createPlayer(clips: readonly Clip[]): Player {
     const token = ++loadToken;
     const autoplay = options.autoplay ?? isPlaying();
 
+    const changed = index !== target;
     index = target;
     renderClip();
+    marksLayer.replaceChildren();
+    if (changed) for (const listener of clipListeners) listener(position());
     showMessage(undefined);
     video.pause();
     playWhenReady = autoplay;
@@ -281,6 +340,7 @@ export function createPlayer(clips: readonly Clip[]): Player {
         video.playbackRate = speed;
         if (options.time) video.currentTime = clamp(options.time, 0, video.duration);
         renderTime();
+        renderMarks();
         if (playWhenReady) {
           playWhenReady = false;
           play();
@@ -326,10 +386,10 @@ export function createPlayer(clips: readonly Clip[]): Player {
     renderTime();
   });
   video.addEventListener('timeupdate', () => { if (video.paused) renderTime(); });
-  video.addEventListener('durationchange', renderTime);
+  video.addEventListener('durationchange', () => { renderTime(); renderMarks(); });
   video.addEventListener('ended', () => {
     renderPlayState();
-    if (index < clips.length - 1) void goToClip(index + 1, { autoplay: true });
+    if (autoAdvance && index < clips.length - 1) void goToClip(index + 1, { autoplay: true });
   });
   video.addEventListener('error', () => {
     if (!video.getAttribute('src')) return;
@@ -358,7 +418,24 @@ export function createPlayer(clips: readonly Clip[]): Player {
     nextClip,
     prevClip,
     goToClip,
-    position: () => ({ clip: clips[index], index, time: video.currentTime }),
+    seek,
+    position,
+    banner,
+    setAutoAdvance(on) {
+      autoAdvance = on;
+    },
+    setMarks(next) {
+      marks = next;
+      renderMarks();
+    },
+    onTime(listener) {
+      timeListeners.add(listener);
+      return () => timeListeners.delete(listener);
+    },
+    onClip(listener) {
+      clipListeners.add(listener);
+      return () => clipListeners.delete(listener);
+    },
     destroy() {
       loadToken++;
       playWhenReady = false;

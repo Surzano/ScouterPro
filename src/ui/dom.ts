@@ -36,6 +36,12 @@ export function append(parent: Node, ...children: Child[]): void {
   }
 }
 
+/** Replaces an element's children, skipping null/false like `h` does. */
+export function setChildren(parent: Element, ...children: Child[]): void {
+  parent.replaceChildren();
+  append(parent, ...children);
+}
+
 /** An inline SVG icon from a 24×24 path. Decorative: the button's text is the label. */
 export function icon(path: string): SVGSVGElement {
   const ns = 'http://www.w3.org/2000/svg';

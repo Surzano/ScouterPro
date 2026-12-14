@@ -21,6 +21,13 @@ export class Store<T extends object> {
     for (const listener of this.#listeners) listener(this.#state, prev);
   }
 
+  /** Swaps in a whole new state (no merging). */
+  replace(next: T): void {
+    const prev = this.#state;
+    this.#state = next;
+    for (const listener of this.#listeners) listener(this.#state, prev);
+  }
+
   /** Returns an unsubscribe function. */
   subscribe(listener: Listener<T>): () => void {
     this.#listeners.add(listener);
